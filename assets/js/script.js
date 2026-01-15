@@ -24,12 +24,10 @@ const orderData = {
 };
 
 function renderOrderSummary(order) {
-    
     const { fullName, email } = order.customer;
     const { street, number, city, state } = order.shippingAddress;
     const [firstItem] = order.items; 
     const [lastItem] = [...order.items].reverse();
-
     const clientInfoEl = document.getElementById('client-info');
     clientInfoEl.innerHTML = `
         <p class="font-semibold text-lg text-slate-800">${fullName}</p>
@@ -38,7 +36,6 @@ function renderOrderSummary(order) {
             ${email}
         </p>
     `;
-
     const itemsListEl = document.getElementById('items-list');
     const formatMoney = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -55,6 +52,35 @@ function renderOrderSummary(order) {
 
     const addressEl = document.getElementById('address-info');
     addressEl.querySelector('span').textContent = `${street}, ${number} - ${city}/${state}`;
+    const btn = document.getElementById('btn-confirm');
+    const newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+    
+    const activeBtn = document.getElementById('btn-confirm');
+    const activeBtnText = document.getElementById('btn-text');
+    const activeBtnIcon = document.getElementById('btn-icon');
+
+    activeBtn.addEventListener('click', () => {
+        activeBtn.disabled = true;
+        activeBtnText.textContent = "Processando...";
+        activeBtnIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`;
+        activeBtnIcon.classList.add('animate-spin');
+
+        setTimeout(() => {
+            activeBtnIcon.classList.remove('animate-spin');
+            activeBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+            activeBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+            
+            activeBtnText.textContent = "Pedido Confirmado!";
+            activeBtnIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />`;
+
+            setTimeout(() => {
+                alert(`Sucesso! O comprovante foi enviado para: ${email}`);
+                console.log(`Pedido ${order.orderId} processado para ${fullName}.`);
+            }, 100);
+
+        }, 1500);
+    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
