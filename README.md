@@ -53,7 +53,7 @@ Basta clonar o repositório e abrir o arquivo `index.html` no seu navegador.
 
 ```bash
 # Clone este repositório
-$ git clone git remote add origin https://github.com/Alicia-Alexia/resumo_pedido.git
+$ git clone https://github.com/Alicia-Alexia/resumo_pedido.git
 
 # Acesse a pasta do projeto no terminal/cmd
 $ cd resumo_pedido
